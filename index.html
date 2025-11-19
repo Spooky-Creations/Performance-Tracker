@@ -1,0 +1,1046 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#000000">
+    <meta name="description" content="Complete performance system for training, supplements, and recovery">
+    <title>Performance Tracker</title>
+    <link rel="manifest" href="manifest.json">
+    <link rel="icon" type="image/png" href="icon-192.png">
+    <link rel="apple-touch-icon" href="icon-192.png">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Theme Toggle Button -->
+    <button id="theme-toggle" class="theme-toggle" aria-label="Toggle theme">
+        <svg class="sun-icon" width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="10" cy="10" r="4" stroke="currentColor" stroke-width="2"/>
+            <path d="M10 2V4M10 16V18M18 10H16M4 10H2M15.657 4.343L14.243 5.757M5.757 14.243L4.343 15.657M15.657 15.657L14.243 14.243M5.757 5.757L4.343 4.343" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+        </svg>
+        <svg class="moon-icon" width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M17.293 13.293A8 8 0 016.707 2.707a8.001 8.001 0 1010.586 10.586z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+    </button>
+
+    <!-- Navigation -->
+    <nav class="nav">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M12 2L2 7L12 12L22 7L12 2Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                    <path d="M2 17L12 22L22 17" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                    <path d="M2 12L12 17L22 12" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+                <span>Performance Tracker</span>
+            </div>
+            <button class="nav-toggle" id="nav-toggle" aria-label="Toggle navigation">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+        </div>
+        <ul class="nav-menu" id="nav-menu">
+            <li><a href="#home" class="nav-link active" data-page="home">Home</a></li>
+            <li><a href="#weekly" class="nav-link" data-page="weekly">Weekly Plan</a></li>
+            <li><a href="#monthly" class="nav-link" data-page="monthly">Monthly Plan</a></li>
+            <li><a href="#supplements" class="nav-link" data-page="supplements">Supplements</a></li>
+            <li><a href="#gym" class="nav-link" data-page="gym">Gym Programs</a></li>
+            <li><a href="#diet" class="nav-link" data-page="diet">Diet</a></li>
+            <li><a href="#recovery" class="nav-link" data-page="recovery">Recovery</a></li>
+            <li><a href="#goals" class="nav-link" data-page="goals">Goals</a></li>
+        </ul>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <!-- Home Page -->
+        <section id="home" class="page active">
+            <div class="container">
+                <div class="hero">
+                    <h1 class="hero-title">Your Complete Performance System</h1>
+                    <p class="hero-subtitle">Track your training, supplements, nutrition, and recovery all in one place</p>
+                </div>
+
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-icon">💪</div>
+                        <div class="stat-value" id="workouts-week">5</div>
+                        <div class="stat-label">Workouts/Week</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">⚾</div>
+                        <div class="stat-value">2</div>
+                        <div class="stat-label">Baseball Days</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">💊</div>
+                        <div class="stat-value">3</div>
+                        <div class="stat-label">Supplements</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">😴</div>
+                        <div class="stat-value">8h</div>
+                        <div class="stat-label">Target Sleep</div>
+                    </div>
+                </div>
+
+                <div class="quick-links">
+                    <h2>Quick Access</h2>
+                    <div class="quick-links-grid">
+                        <a href="#weekly" class="quick-link-card" data-page="weekly">
+                            <div class="quick-link-icon">📅</div>
+                            <h3>Weekly Plan</h3>
+                            <p>7-day training schedule</p>
+                        </a>
+                        <a href="#supplements" class="quick-link-card" data-page="supplements">
+                            <div class="quick-link-icon">💊</div>
+                            <h3>Supplements</h3>
+                            <p>Daily protocol</p>
+                        </a>
+                        <a href="#gym" class="quick-link-card" data-page="gym">
+                            <div class="quick-link-icon">🏋️</div>
+                            <h3>Gym Programs</h3>
+                            <p>Strength training</p>
+                        </a>
+                        <a href="#goals" class="quick-link-card" data-page="goals">
+                            <div class="quick-link-icon">🎯</div>
+                            <h3>Goals</h3>
+                            <p>Track progress</p>
+                        </a>
+                    </div>
+                </div>
+
+                <div class="today-overview">
+                    <h2>Today's Focus</h2>
+                    <div class="today-card" id="today-focus">
+                        <!-- Dynamically populated based on day of week -->
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Weekly Plan Page -->
+        <section id="weekly" class="page">
+            <div class="container">
+                <h1 class="page-title">Weekly Training Plan</h1>
+                <p class="page-subtitle">Your structured 7-day performance schedule</p>
+
+                <div class="week-grid">
+                    <div class="day-card">
+                        <div class="day-header monday">
+                            <h3>Monday</h3>
+                            <span class="day-label">Upper Strength</span>
+                        </div>
+                        <div class="day-content">
+                            <ul class="exercise-list">
+                                <li>Bench Press</li>
+                                <li>Overhead Press (OHP)</li>
+                                <li>Rows</li>
+                                <li>Pull-ups</li>
+                                <li>Arms & Shoulders</li>
+                            </ul>
+                            <div class="day-notes">
+                                <strong>Focus:</strong> Build upper body strength and muscle
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="day-card">
+                        <div class="day-header tuesday">
+                            <h3>Tuesday</h3>
+                            <span class="day-label">Baseball</span>
+                        </div>
+                        <div class="day-content">
+                            <ul class="exercise-list">
+                                <li>Throwing drills</li>
+                                <li>Reaction time drills</li>
+                                <li>Batting practice</li>
+                                <li>Baserunning</li>
+                            </ul>
+                            <div class="day-notes">
+                                <strong>⚠️ No pre-workout</strong> • Skip ashwagandha before practice
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="day-card">
+                        <div class="day-header wednesday">
+                            <h3>Wednesday</h3>
+                            <span class="day-label">Lower/Explosive</span>
+                        </div>
+                        <div class="day-content">
+                            <ul class="exercise-list">
+                                <li>Squats</li>
+                                <li>Romanian Deadlifts (RDL)</li>
+                                <li>Hip Thrusts</li>
+                                <li>Box Jumps</li>
+                                <li>Core Rotation</li>
+                            </ul>
+                            <div class="day-notes">
+                                <strong>Focus:</strong> Power, explosiveness, rotational strength
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="day-card">
+                        <div class="day-header thursday">
+                            <h3>Thursday</h3>
+                            <span class="day-label">Light Baseball</span>
+                        </div>
+                        <div class="day-content">
+                            <ul class="exercise-list">
+                                <li>Mobility work</li>
+                                <li>Light throwing</li>
+                                <li>Light jogging</li>
+                                <li>Technique drills</li>
+                            </ul>
+                            <div class="day-notes">
+                                <strong>Focus:</strong> Active recovery, maintain skills
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="day-card">
+                        <div class="day-header friday">
+                            <h3>Friday</h3>
+                            <span class="day-label">Full Body Strength</span>
+                        </div>
+                        <div class="day-content">
+                            <ul class="exercise-list">
+                                <li>Deadlifts</li>
+                                <li>Bench Press</li>
+                                <li>Rows</li>
+                                <li>Rotational Med Ball Throws</li>
+                                <li>Conditioning</li>
+                            </ul>
+                            <div class="day-notes">
+                                <strong>Focus:</strong> Total body power before game day
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="day-card">
+                        <div class="day-header saturday">
+                            <h3>Saturday</h3>
+                            <span class="day-label">Game Day</span>
+                        </div>
+                        <div class="day-content">
+                            <ul class="exercise-list">
+                                <li>Light warmup</li>
+                                <li>Dynamic stretching</li>
+                                <li>Mobility drills</li>
+                            </ul>
+                            <div class="day-notes">
+                                <strong>⚠️ No pre-workout</strong> • Stay fresh, not fatigued
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="day-card">
+                        <div class="day-header sunday">
+                            <h3>Sunday</h3>
+                            <span class="day-label">Recovery</span>
+                        </div>
+                        <div class="day-content">
+                            <ul class="exercise-list">
+                                <li>Walking</li>
+                                <li>Stretching</li>
+                                <li>Foam rolling</li>
+                                <li>Hydration focus</li>
+                            </ul>
+                            <div class="day-notes">
+                                <strong>Focus:</strong> Full recovery and preparation
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Monthly Plan Page -->
+        <section id="monthly" class="page">
+            <div class="container">
+                <h1 class="page-title">Monthly Progression Plan</h1>
+                <p class="page-subtitle">8-week periodized training cycle</p>
+
+                <div class="timeline">
+                    <div class="timeline-item">
+                        <div class="timeline-marker phase-1"></div>
+                        <div class="timeline-content">
+                            <h3>Weeks 1-2: Adaptation Phase</h3>
+                            <div class="phase-details">
+                                <p><strong>Focus:</strong> Building a solid foundation</p>
+                                <ul>
+                                    <li>Moderate intensity training</li>
+                                    <li>Perfect technique and form</li>
+                                    <li>Establish rhythm and consistency</li>
+                                    <li>Body adapts to training volume</li>
+                                </ul>
+                                <div class="phase-tip">
+                                    💡 <strong>Tip:</strong> Don't rush - quality over quantity
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="timeline-item">
+                        <div class="timeline-marker phase-2"></div>
+                        <div class="timeline-content">
+                            <h3>Weeks 3-4: Performance Phase</h3>
+                            <div class="phase-details">
+                                <p><strong>Focus:</strong> Increasing intensity</p>
+                                <ul>
+                                    <li>Increase weights by 5-10%</li>
+                                    <li>Faster drill execution</li>
+                                    <li>Push comfort zone boundaries</li>
+                                    <li>Monitor recovery closely</li>
+                                </ul>
+                                <div class="phase-tip">
+                                    💡 <strong>Tip:</strong> This is where gains accelerate
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="timeline-item">
+                        <div class="timeline-marker phase-3"></div>
+                        <div class="timeline-content">
+                            <h3>Weeks 5-8: Strength + Power Phase</h3>
+                            <div class="phase-details">
+                                <p><strong>Focus:</strong> Peak performance window</p>
+                                <ul>
+                                    <li>Heavy compound sets</li>
+                                    <li>Explosive power work</li>
+                                    <li>Peak strength testing</li>
+                                    <li>Competition readiness</li>
+                                </ul>
+                                <div class="phase-tip">
+                                    💡 <strong>Tip:</strong> Your hardest work, biggest results
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="timeline-item">
+                        <div class="timeline-marker phase-deload"></div>
+                        <div class="timeline-content">
+                            <h3>Week 9: Deload (Optional)</h3>
+                            <div class="phase-details">
+                                <p><strong>Focus:</strong> Recovery and supercompensation</p>
+                                <ul>
+                                    <li>Reduce volume by 40-50%</li>
+                                    <li>Maintain intensity but lower sets</li>
+                                    <li>Extra sleep and nutrition</li>
+                                    <li>Then restart cycle stronger</li>
+                                </ul>
+                                <div class="phase-tip">
+                                    💡 <strong>Tip:</strong> Deloading prevents burnout
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="progression-tracker">
+                    <h2>Track Your Progress</h2>
+                    <div class="progress-grid">
+                        <div class="progress-item">
+                            <label>Current Week:</label>
+                            <select id="current-week" class="progress-input">
+                                <option value="1">Week 1 (Adaptation)</option>
+                                <option value="2">Week 2 (Adaptation)</option>
+                                <option value="3">Week 3 (Performance)</option>
+                                <option value="4">Week 4 (Performance)</option>
+                                <option value="5">Week 5 (Strength + Power)</option>
+                                <option value="6">Week 6 (Strength + Power)</option>
+                                <option value="7">Week 7 (Strength + Power)</option>
+                                <option value="8">Week 8 (Strength + Power)</option>
+                            </select>
+                        </div>
+                        <div class="progress-item">
+                            <label>Weight Increase:</label>
+                            <input type="text" id="weight-increase" class="progress-input" placeholder="e.g., +5kg on squat">
+                        </div>
+                        <div class="progress-item">
+                            <label>Notes:</label>
+                            <textarea id="week-notes" class="progress-input" rows="3" placeholder="How are you feeling? Any adjustments needed?"></textarea>
+                        </div>
+                    </div>
+                    <button class="btn-primary" onclick="saveProgress()">Save Progress</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Supplements Page -->
+        <section id="supplements" class="page">
+            <div class="container">
+                <h1 class="page-title">Supplements Protocol</h1>
+                <p class="page-subtitle">Optimized daily supplementation schedule</p>
+
+                <div class="supplements-grid">
+                    <div class="supplement-card ashwagandha">
+                        <div class="supplement-header">
+                            <h3>💊 Ashwagandha</h3>
+                            <span class="dosage">2 capsules/day</span>
+                        </div>
+                        <div class="supplement-body">
+                            <div class="timing">
+                                <strong>Timing:</strong>
+                                <ul>
+                                    <li>1 capsule in the morning</li>
+                                    <li>1 capsule in the evening</li>
+                                </ul>
+                            </div>
+                            <div class="benefits">
+                                <strong>Benefits:</strong>
+                                <ul>
+                                    <li>Calm, focused energy</li>
+                                    <li>Improved sleep quality</li>
+                                    <li>Enhanced recovery</li>
+                                    <li>Stress management</li>
+                                </ul>
+                            </div>
+                            <div class="warning">
+                                <strong>⚠️ Important:</strong> Avoid taking both capsules before baseball practice or games - can slow reaction time
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="supplement-card creatine">
+                        <div class="supplement-header">
+                            <h3>⚡ Creatine</h3>
+                            <span class="dosage">5g daily</span>
+                        </div>
+                        <div class="supplement-body">
+                            <div class="timing">
+                                <strong>Timing:</strong>
+                                <ul>
+                                    <li>Anytime during the day</li>
+                                    <li>Consistency > timing</li>
+                                    <li>With or without food</li>
+                                </ul>
+                            </div>
+                            <div class="benefits">
+                                <strong>Benefits:</strong>
+                                <ul>
+                                    <li>Increased strength</li>
+                                    <li>More power output</li>
+                                    <li>Faster recovery</li>
+                                    <li>Muscle growth support</li>
+                                </ul>
+                            </div>
+                            <div class="tip">
+                                💡 <strong>Pro Tip:</strong> Take post-workout with carbs for better absorption
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="supplement-card preworkout">
+                        <div class="supplement-header">
+                            <h3>🔥 Pre-Workout</h3>
+                            <span class="dosage">1 scoop</span>
+                        </div>
+                        <div class="supplement-body">
+                            <div class="timing">
+                                <strong>Timing:</strong>
+                                <ul>
+                                    <li>30 minutes before gym</li>
+                                    <li>Only on gym days</li>
+                                </ul>
+                            </div>
+                            <div class="benefits">
+                                <strong>Benefits:</strong>
+                                <ul>
+                                    <li>Increased energy</li>
+                                    <li>Better focus</li>
+                                    <li>Enhanced endurance</li>
+                                    <li>Improved performance</li>
+                                </ul>
+                            </div>
+                            <div class="warning">
+                                <strong>⚠️ Important:</strong> Do NOT use before baseball - only for gym workouts
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="supplement-schedule">
+                    <h2>Daily Schedule</h2>
+                    <div class="schedule-timeline">
+                        <div class="schedule-item">
+                            <div class="schedule-time">Morning</div>
+                            <div class="schedule-content">
+                                <span class="pill">Ashwagandha (1 cap)</span>
+                            </div>
+                        </div>
+                        <div class="schedule-item">
+                            <div class="schedule-time">Pre-Gym</div>
+                            <div class="schedule-content">
+                                <span class="pill">Pre-Workout (gym days only)</span>
+                            </div>
+                        </div>
+                        <div class="schedule-item">
+                            <div class="schedule-time">Post-Workout</div>
+                            <div class="schedule-content">
+                                <span class="pill">Creatine (5g)</span>
+                            </div>
+                        </div>
+                        <div class="schedule-item">
+                            <div class="schedule-time">Evening</div>
+                            <div class="schedule-content">
+                                <span class="pill">Ashwagandha (1 cap)</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Gym Programs Page -->
+        <section id="gym" class="page">
+            <div class="container">
+                <h1 class="page-title">Gym Programs</h1>
+                <p class="page-subtitle">Detailed workout routines</p>
+
+                <div class="program-tabs">
+                    <button class="tab-btn active" data-tab="upper">Upper Strength</button>
+                    <button class="tab-btn" data-tab="lower">Lower/Explosive</button>
+                    <button class="tab-btn" data-tab="fullbody">Full Body</button>
+                </div>
+
+                <div class="program-content">
+                    <!-- Upper Strength -->
+                    <div id="upper" class="tab-content active">
+                        <h2>Monday: Upper Strength</h2>
+                        <div class="workout-exercises">
+                            <div class="exercise-card">
+                                <h3>1. Bench Press</h3>
+                                <div class="exercise-details">
+                                    <span class="sets">4 sets × 6-8 reps</span>
+                                    <span class="rest">Rest: 2-3 min</span>
+                                </div>
+                                <p class="exercise-notes">Focus on controlled descent, explosive press</p>
+                            </div>
+                            <div class="exercise-card">
+                                <h3>2. Overhead Press (OHP)</h3>
+                                <div class="exercise-details">
+                                    <span class="sets">3 sets × 8-10 reps</span>
+                                    <span class="rest">Rest: 2 min</span>
+                                </div>
+                                <p class="exercise-notes">Strict form, no leg drive</p>
+                            </div>
+                            <div class="exercise-card">
+                                <h3>3. Barbell Rows</h3>
+                                <div class="exercise-details">
+                                    <span class="sets">4 sets × 8-10 reps</span>
+                                    <span class="rest">Rest: 2 min</span>
+                                </div>
+                                <p class="exercise-notes">Pull to lower chest, squeeze shoulder blades</p>
+                            </div>
+                            <div class="exercise-card">
+                                <h3>4. Pull-ups</h3>
+                                <div class="exercise-details">
+                                    <span class="sets">3 sets × max reps</span>
+                                    <span class="rest">Rest: 90 sec</span>
+                                </div>
+                                <p class="exercise-notes">Weighted if possible, otherwise bodyweight</p>
+                            </div>
+                            <div class="exercise-card">
+                                <h3>5. Arms & Shoulders</h3>
+                                <div class="exercise-details">
+                                    <span class="sets">3 sets × 10-12 reps each</span>
+                                    <span class="rest">Rest: 60 sec</span>
+                                </div>
+                                <p class="exercise-notes">Bicep curls, tricep extensions, lateral raises</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Lower/Explosive -->
+                    <div id="lower" class="tab-content">
+                        <h2>Wednesday: Lower Body & Explosive</h2>
+                        <div class="workout-exercises">
+                            <div class="exercise-card">
+                                <h3>1. Back Squats</h3>
+                                <div class="exercise-details">
+                                    <span class="sets">4 sets × 6-8 reps</span>
+                                    <span class="rest">Rest: 3 min</span>
+                                </div>
+                                <p class="exercise-notes">Full depth, controlled tempo</p>
+                            </div>
+                            <div class="exercise-card">
+                                <h3>2. Romanian Deadlifts</h3>
+                                <div class="exercise-details">
+                                    <span class="sets">3 sets × 8-10 reps</span>
+                                    <span class="rest">Rest: 2 min</span>
+                                </div>
+                                <p class="exercise-notes">Feel hamstring stretch, maintain neutral spine</p>
+                            </div>
+                            <div class="exercise-card">
+                                <h3>3. Hip Thrusts</h3>
+                                <div class="exercise-details">
+                                    <span class="sets">4 sets × 10-12 reps</span>
+                                    <span class="rest">Rest: 90 sec</span>
+                                </div>
+                                <p class="exercise-notes">Squeeze glutes hard at top</p>
+                            </div>
+                            <div class="exercise-card">
+                                <h3>4. Box Jumps</h3>
+                                <div class="exercise-details">
+                                    <span class="sets">3 sets × 5 reps</span>
+                                    <span class="rest">Rest: 2 min</span>
+                                </div>
+                                <p class="exercise-notes">Explosive power, soft landing</p>
+                            </div>
+                            <div class="exercise-card">
+                                <h3>5. Rotational Core</h3>
+                                <div class="exercise-details">
+                                    <span class="sets">3 sets × 12 reps/side</span>
+                                    <span class="rest">Rest: 60 sec</span>
+                                </div>
+                                <p class="exercise-notes">Russian twists, woodchoppers, med ball slams</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Full Body -->
+                    <div id="fullbody" class="tab-content">
+                        <h2>Friday: Full Body Strength</h2>
+                        <div class="workout-exercises">
+                            <div class="exercise-card">
+                                <h3>1. Deadlifts</h3>
+                                <div class="exercise-details">
+                                    <span class="sets">4 sets × 5 reps</span>
+                                    <span class="rest">Rest: 3 min</span>
+                                </div>
+                                <p class="exercise-notes">Heavy weight, perfect form priority</p>
+                            </div>
+                            <div class="exercise-card">
+                                <h3>2. Bench Press</h3>
+                                <div class="exercise-details">
+                                    <span class="sets">3 sets × 8 reps</span>
+                                    <span class="rest">Rest: 2 min</span>
+                                </div>
+                                <p class="exercise-notes">Moderate weight, focus on speed</p>
+                            </div>
+                            <div class="exercise-card">
+                                <h3>3. Barbell Rows</h3>
+                                <div class="exercise-details">
+                                    <span class="sets">3 sets × 8-10 reps</span>
+                                    <span class="rest">Rest: 2 min</span>
+                                </div>
+                                <p class="exercise-notes">Explosive pull, controlled negative</p>
+                            </div>
+                            <div class="exercise-card">
+                                <h3>4. Med Ball Rotational Throws</h3>
+                                <div class="exercise-details">
+                                    <span class="sets">3 sets × 8 throws/side</span>
+                                    <span class="rest">Rest: 90 sec</span>
+                                </div>
+                                <p class="exercise-notes">Explosive rotation - baseball specific!</p>
+                            </div>
+                            <div class="exercise-card">
+                                <h3>5. Conditioning</h3>
+                                <div class="exercise-details">
+                                    <span class="sets">10-15 minutes</span>
+                                    <span class="rest">Active</span>
+                                </div>
+                                <p class="exercise-notes">Sled pushes, farmer carries, or sprints</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Diet Page -->
+        <section id="diet" class="page">
+            <div class="container">
+                <h1 class="page-title">Diet & Nutrition</h1>
+                <p class="page-subtitle">Fuel your performance</p>
+
+                <div class="nutrition-overview">
+                    <div class="macro-card">
+                        <div class="macro-icon">🥩</div>
+                        <h3>Protein</h3>
+                        <div class="macro-amount">1.6-2.2 g/kg</div>
+                        <p>bodyweight daily</p>
+                    </div>
+                    <div class="macro-card">
+                        <div class="macro-icon">🍚</div>
+                        <h3>Carbohydrates</h3>
+                        <div class="macro-amount">High</div>
+                        <p>on training days</p>
+                    </div>
+                    <div class="macro-card">
+                        <div class="macro-icon">💧</div>
+                        <h3>Hydration</h3>
+                        <div class="macro-amount">2-3 L</div>
+                        <p>water daily</p>
+                    </div>
+                </div>
+
+                <div class="meal-timing">
+                    <h2>Meal Timing Strategy</h2>
+                    <div class="timing-cards">
+                        <div class="timing-card">
+                            <h3>🌅 Pre-Game/Training</h3>
+                            <ul>
+                                <li>2-3 hours before: Full meal with carbs + protein</li>
+                                <li>30-60 min before: Light snack (banana, toast)</li>
+                                <li>Hydrate with electrolytes</li>
+                            </ul>
+                            <div class="example">
+                                <strong>Example:</strong> Oatmeal with berries and whey protein
+                            </div>
+                        </div>
+                        <div class="timing-card">
+                            <h3>💪 Post-Workout</h3>
+                            <ul>
+                                <li>Within 30-60 minutes</li>
+                                <li>Protein + Carbohydrates</li>
+                                <li>Add creatine here</li>
+                            </ul>
+                            <div class="example">
+                                <strong>Example:</strong> Chicken, rice, vegetables + 5g creatine
+                            </div>
+                        </div>
+                        <div class="timing-card">
+                            <h3>⚾ Game Day</h3>
+                            <ul>
+                                <li>High carbs throughout the day</li>
+                                <li>Moderate protein</li>
+                                <li>Easy-to-digest foods</li>
+                                <li>Extra hydration</li>
+                            </ul>
+                            <div class="example">
+                                <strong>Example:</strong> Pasta, lean protein, fruit smoothie
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="food-lists">
+                    <div class="food-list">
+                        <h3>✅ Best Protein Sources</h3>
+                        <ul>
+                            <li>Chicken breast</li>
+                            <li>Lean beef</li>
+                            <li>Fish (salmon, tuna)</li>
+                            <li>Eggs</li>
+                            <li>Greek yogurt</li>
+                            <li>Whey protein</li>
+                        </ul>
+                    </div>
+                    <div class="food-list">
+                        <h3>✅ Best Carb Sources</h3>
+                        <ul>
+                            <li>Rice (white/brown)</li>
+                            <li>Oatmeal</li>
+                            <li>Sweet potatoes</li>
+                            <li>Pasta</li>
+                            <li>Fruit (bananas, berries)</li>
+                            <li>Whole grain bread</li>
+                        </ul>
+                    </div>
+                    <div class="food-list">
+                        <h3>✅ Healthy Fats</h3>
+                        <ul>
+                            <li>Avocado</li>
+                            <li>Nuts & seeds</li>
+                            <li>Olive oil</li>
+                            <li>Fatty fish</li>
+                            <li>Nut butter</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Recovery Page -->
+        <section id="recovery" class="page">
+            <div class="container">
+                <h1 class="page-title">Recovery Protocol</h1>
+                <p class="page-subtitle">Optimize rest for maximum gains</p>
+
+                <div class="recovery-grid">
+                    <div class="recovery-card">
+                        <div class="recovery-icon">😴</div>
+                        <h3>Sleep Optimization</h3>
+                        <div class="recovery-content">
+                            <div class="target">
+                                <strong>Target:</strong> 7.5-9 hours/night
+                            </div>
+                            <ul>
+                                <li>Consistent sleep schedule</li>
+                                <li>Cool, dark bedroom (16-19°C)</li>
+                                <li>No caffeine after 6 PM</li>
+                                <li>No screens 1 hour before bed</li>
+                                <li>Evening ashwagandha for better sleep</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="recovery-card">
+                        <div class="recovery-icon">🧘</div>
+                        <h3>Active Recovery</h3>
+                        <div class="recovery-content">
+                            <div class="target">
+                                <strong>Rest Days:</strong> Light movement only
+                            </div>
+                            <ul>
+                                <li>Walking (20-30 minutes)</li>
+                                <li>Light stretching or yoga</li>
+                                <li>Foam rolling</li>
+                                <li>Swimming or cycling (very easy)</li>
+                                <li>Mobility drills</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="recovery-card">
+                        <div class="recovery-icon">💆</div>
+                        <h3>Recovery Techniques</h3>
+                        <div class="recovery-content">
+                            <div class="target">
+                                <strong>Weekly:</strong> Implement 2-3 of these
+                            </div>
+                            <ul>
+                                <li>Foam rolling (10-15 min)</li>
+                                <li>Massage or self-massage</li>
+                                <li>Ice baths (optional)</li>
+                                <li>Contrast showers</li>
+                                <li>Stretching sessions</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="recovery-card">
+                        <div class="recovery-icon">💧</div>
+                        <h3>Hydration</h3>
+                        <div class="recovery-content">
+                            <div class="target">
+                                <strong>Daily:</strong> 2-3 liters minimum
+                            </div>
+                            <ul>
+                                <li>More on training days</li>
+                                <li>Electrolytes if sweating heavily</li>
+                                <li>Monitor urine color (pale yellow)</li>
+                                <li>Drink consistently throughout day</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="recovery-card">
+                        <div class="recovery-icon">🎯</div>
+                        <h3>Stress Management</h3>
+                        <div class="recovery-content">
+                            <div class="target">
+                                <strong>Daily:</strong> Mental recovery is key
+                            </div>
+                            <ul>
+                                <li>Ashwagandha supplementation</li>
+                                <li>Deep breathing exercises</li>
+                                <li>Meditation (5-10 min)</li>
+                                <li>Adequate downtime</li>
+                                <li>Social connection</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="recovery-card">
+                        <div class="recovery-icon">📊</div>
+                        <h3>Monitor Recovery</h3>
+                        <div class="recovery-content">
+                            <div class="target">
+                                <strong>Track:</strong> Signs of overtraining
+                            </div>
+                            <ul>
+                                <li>Resting heart rate (should be stable)</li>
+                                <li>Sleep quality</li>
+                                <li>Energy levels</li>
+                                <li>Mood and motivation</li>
+                                <li>Muscle soreness duration</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="recovery-checklist">
+                    <h2>Daily Recovery Checklist</h2>
+                    <div class="checklist-grid">
+                        <label class="checklist-item">
+                            <input type="checkbox" id="sleep-check">
+                            <span>7.5+ hours of sleep</span>
+                        </label>
+                        <label class="checklist-item">
+                            <input type="checkbox" id="hydration-check">
+                            <span>2-3L water consumed</span>
+                        </label>
+                        <label class="checklist-item">
+                            <input type="checkbox" id="stretch-check">
+                            <span>Stretching/mobility</span>
+                        </label>
+                        <label class="checklist-item">
+                            <input type="checkbox" id="nutrition-check">
+                            <span>Hit protein target</span>
+                        </label>
+                        <label class="checklist-item">
+                            <input type="checkbox" id="ashwa-check">
+                            <span>Evening ashwagandha</span>
+                        </label>
+                        <label class="checklist-item">
+                            <input type="checkbox" id="foam-check">
+                            <span>Foam rolling</span>
+                        </label>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Goals Page -->
+        <section id="goals" class="page">
+            <div class="container">
+                <h1 class="page-title">Goals & Progress Tracking</h1>
+                <p class="page-subtitle">Set targets and monitor your journey</p>
+
+                <div class="goals-section">
+                    <h2>Strength Goals</h2>
+                    <div class="goal-cards">
+                        <div class="goal-card">
+                            <h3>Bench Press</h3>
+                            <div class="goal-input-group">
+                                <label>Current Max:</label>
+                                <input type="number" id="bench-current" class="goal-input" placeholder="kg">
+                            </div>
+                            <div class="goal-input-group">
+                                <label>Target Max:</label>
+                                <input type="number" id="bench-target" class="goal-input" placeholder="kg">
+                            </div>
+                            <div class="progress-bar">
+                                <div class="progress-fill" id="bench-progress"></div>
+                            </div>
+                        </div>
+
+                        <div class="goal-card">
+                            <h3>Squat</h3>
+                            <div class="goal-input-group">
+                                <label>Current Max:</label>
+                                <input type="number" id="squat-current" class="goal-input" placeholder="kg">
+                            </div>
+                            <div class="goal-input-group">
+                                <label>Target Max:</label>
+                                <input type="number" id="squat-target" class="goal-input" placeholder="kg">
+                            </div>
+                            <div class="progress-bar">
+                                <div class="progress-fill" id="squat-progress"></div>
+                            </div>
+                        </div>
+
+                        <div class="goal-card">
+                            <h3>Deadlift</h3>
+                            <div class="goal-input-group">
+                                <label>Current Max:</label>
+                                <input type="number" id="deadlift-current" class="goal-input" placeholder="kg">
+                            </div>
+                            <div class="goal-input-group">
+                                <label>Target Max:</label>
+                                <input type="number" id="deadlift-target" class="goal-input" placeholder="kg">
+                            </div>
+                            <div class="progress-bar">
+                                <div class="progress-fill" id="deadlift-progress"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="goals-section">
+                    <h2>Baseball Performance Goals</h2>
+                    <div class="goal-cards">
+                        <div class="goal-card">
+                            <h3>Throwing Velocity</h3>
+                            <div class="goal-input-group">
+                                <label>Current:</label>
+                                <input type="number" id="throw-current" class="goal-input" placeholder="mph">
+                            </div>
+                            <div class="goal-input-group">
+                                <label>Target:</label>
+                                <input type="number" id="throw-target" class="goal-input" placeholder="mph">
+                            </div>
+                            <div class="progress-bar">
+                                <div class="progress-fill" id="throw-progress"></div>
+                            </div>
+                        </div>
+
+                        <div class="goal-card">
+                            <h3>Batting Average</h3>
+                            <div class="goal-input-group">
+                                <label>Current:</label>
+                                <input type="number" id="batting-current" class="goal-input" placeholder=".000" step="0.001">
+                            </div>
+                            <div class="goal-input-group">
+                                <label>Target:</label>
+                                <input type="number" id="batting-target" class="goal-input" placeholder=".000" step="0.001">
+                            </div>
+                            <div class="progress-bar">
+                                <div class="progress-fill" id="batting-progress"></div>
+                            </div>
+                        </div>
+
+                        <div class="goal-card">
+                            <h3>Sprint Time (60yd)</h3>
+                            <div class="goal-input-group">
+                                <label>Current:</label>
+                                <input type="number" id="sprint-current" class="goal-input" placeholder="seconds" step="0.1">
+                            </div>
+                            <div class="goal-input-group">
+                                <label>Target:</label>
+                                <input type="number" id="sprint-target" class="goal-input" placeholder="seconds" step="0.1">
+                            </div>
+                            <div class="progress-bar">
+                                <div class="progress-fill" id="sprint-progress"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="goals-section">
+                    <h2>General Goals</h2>
+                    <div class="general-goals">
+                        <div class="goal-input-group">
+                            <label>Short-term Goal (this month):</label>
+                            <textarea id="goal-short" class="goal-textarea" placeholder="e.g., Increase bench press by 5kg"></textarea>
+                        </div>
+                        <div class="goal-input-group">
+                            <label>Long-term Goal (this year):</label>
+                            <textarea id="goal-long" class="goal-textarea" placeholder="e.g., Make varsity team, hit 100kg bench"></textarea>
+                        </div>
+                        <div class="goal-input-group">
+                            <label>Notes & Reflections:</label>
+                            <textarea id="goal-notes" class="goal-textarea" rows="4" placeholder="How are you progressing? Any adjustments needed?"></textarea>
+                        </div>
+                    </div>
+                </div>
+
+                <button class="btn-primary save-goals-btn" onclick="saveGoals()">💾 Save All Goals</button>
+            </div>
+        </section>
+    </main>
+
+    <!-- Install Prompt -->
+    <div id="install-prompt" class="install-prompt hidden">
+        <div class="install-content">
+            <h3>Install Performance Tracker</h3>
+            <p>Add to your home screen for quick access</p>
+            <div class="install-buttons">
+                <button id="install-yes" class="btn-primary">Install</button>
+                <button id="install-no" class="btn-secondary">Maybe Later</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
